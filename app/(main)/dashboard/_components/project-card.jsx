@@ -51,7 +51,10 @@ export default function ProjectCard({ project, onEdit }) {
         )}
 
         {/* Hover Actions */}
-        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+        <div
+          className="absolute inset-0 bg-black/60 transition-opacity flex items-center justify-center gap-2
+          opacity-100 md:opacity-0 md:group-hover:opacity-100"
+        >
           <Button variant="glass" size="sm" onClick={onEdit} className="gap-2">
             <Edit className="h-4 w-4" />
             Edit
@@ -65,7 +68,7 @@ export default function ProjectCard({ project, onEdit }) {
             disabled={isLoading}
           >
             <Trash2 className="h-4 w-4" />
-            Delete
+            {isLoading ? "Deleting..." : "Delete"}
           </Button>
         </div>
       </div>
